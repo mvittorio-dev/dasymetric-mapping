@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "dasymetric-mapping: Random-forest dasymetric mapping for population, energy, water and other resource consumption: census or utility totals to grid cells, plus population-dynamics indicators"
+authors:
+  - family-names: Vittorio
+    given-names: Michele
+    affiliation: "Center for Analytics, University of New Haven"
+version: 0.1.0
+date-released: "2026-12-01"
+license: MIT
+repository-code: "https://github.com/micvittorio-unh/dasymetric-mapping"
+keywords: ["dasymetric-mapping", "population", "energy-consumption", "demography", "random-forest", "humanitarian", "gis", "worldpop"]

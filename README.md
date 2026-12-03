@@ -2,7 +2,7 @@
 
 **Dasymetric mapping for any areal total: population from census tables, and also electricity, gas, water and other resource consumption from utility or service-area reports. Includes random-forest (WorldPop-style) and interpretable intensity models, plus population-dynamics indicators (Degree of Urbanisation, growth by settlement class, centroid drift).**
 
-![CI](https://github.com/micvittorio-unh/dasymetric-mapping/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/mvittorio-dev/dasymetric-mapping/actions/workflows/ci.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 ![demo](docs/figures/population_downscaling.png)
@@ -97,4 +97,4 @@ Unit-level models cannot fully extrapolate to cells denser than any unit's avera
 See [`CITATION.cff`](CITATION.cff). MIT-licensed.
 
 ---
-Developed by **Michele Vittorio**, Center for Analytics, University of New Haven.
+Developed by **Michele Vittorio**.

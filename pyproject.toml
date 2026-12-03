@@ -26,7 +26,7 @@ geo = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/micvittorio-unh/dasymetric-mapping"
+Homepage = "https://github.com/mvittorio-dev/dasymetric-mapping"
 
 [tool.setuptools.packages.find]
 where = ["src"]

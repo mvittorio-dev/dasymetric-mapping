@@ -85,6 +85,32 @@ Humanitarian and disaster response (people exposed to floods, cyclones and confl
 
 Unit-level models cannot fully extrapolate to cells denser than any unit's average (tree saturation). Finer census units and strong covariates such as building footprints help most. Always validate against a held-out finer census where one exists.
 
+## Maps and GIS files
+
+`python examples/gis_outputs.py` writes the results as standard GIS files and draws the map below. Copies are in [`docs/sample_outputs/`](docs/sample_outputs/) (synthetic country on a 1 km grid, placed in ETRS89-LAEA, EPSG:3035).
+
+![map](docs/figures/dasymetric_map.png)
+
+| File | Contents |
+|---|---|
+| [`population.tif`](docs/sample_outputs/population.tif) | bands: rf_dasymetric, areal_weighting, true_population (people per cell) |
+| [`urbanisation.tif`](docs/sample_outputs/urbanisation.tif) | Degree of Urbanisation class (0 rural, 1 urban cluster, 2 urban centre) |
+| [`census_units.gpkg`](docs/sample_outputs/census_units.gpkg) | census-unit polygons with the official total and the RF estimate per unit |
+
+GeoTIFFs are tiled and compressed with overviews, and every band is named. GeoPackages can hold several layers. Both open directly in ArcGIS Pro (drag into the map or Add Data), QGIS (Layer > Add Layer, or drag and drop) and GeoLibre, and in Python:
+
+```python
+import rasterio
+with rasterio.open("docs/sample_outputs/population.tif") as src:
+    print(src.crs, src.descriptions)
+    band1 = src.read(1)
+import geopandas as gpd
+print(gpd.list_layers("docs/sample_outputs/census_units.gpkg"))
+gdf = gpd.read_file("docs/sample_outputs/census_units.gpkg")
+```
+
+The writers are in `dasymap.geoout` (`write_geotiff`, `write_vector`, `polygons_from_labels`) if you want the same outputs from your own data. They need `pip install ".[gis]"` (rasterio, geopandas, pyarrow).
+
 ## References
 
 - Stevens, F. R., Gaughan, A. E., Linard, C., & Tatem, A. J. (2015). Disaggregating census data for population mapping using random forests with remotely-sensed and ancillary data. *PLoS ONE*, 10(2), e0107042. https://doi.org/10.1371/journal.pone.0107042

@@ -10,7 +10,7 @@ readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "Michele Vittorio"}]
 requires-python = ">=3.10"
-keywords = ["dasymetric-mapping", "population", "energy-consumption", "demography", "random-forest", "humanitarian", "gis", "worldpop"]
+keywords = ["dasymetric-mapping", "population", "energy-consumption", "demography", "random-forest", "humanitarian", "gis", "worldpop", "building-footprints", "flood-exposure", "census"]
 dependencies = [
   "numpy>=1.24",
   "pandas>=2.0",

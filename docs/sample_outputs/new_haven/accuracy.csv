@@ -1,0 +1,21 @@
+input,method,validated_on,allocation_accuracy,mae,rmse,median_ape_%,r2
+tracts (105),Areal weighting,block groups (350),0.8175,479.6344,672.0292,29.7076,-0.8085
+tracts (105),Areal weighting,"blocks (5,729)",0.6392,57.9337,139.3067,52.5056,-0.3023
+tracts (105),Built-up cells,block groups (350),0.8935,279.9382,399.6324,16.4153,0.3605
+tracts (105),Built-up cells,"blocks (5,729)",0.7581,38.8384,86.2361,35.9847,0.5009
+tracts (105),House footprints,block groups (350),0.9041,251.9342,413.4176,12.3318,0.3156
+tracts (105),House footprints,"blocks (5,729)",0.8017,31.8395,85.9929,27.7783,0.5038
+tracts (105),Random forest,block groups (350),0.9072,243.9379,362.7583,13.7177,0.473
+tracts (105),Random forest,"blocks (5,729)",0.791,33.553,80.2852,28.8964,0.5674
+towns (12),Areal weighting,tracts (105),0.7752,1969.0265,2667.344,38.4884,-2.0616
+towns (12),Areal weighting,block groups (350),0.7044,776.8071,1261.5237,48.1725,-5.3728
+towns (12),Areal weighting,"blocks (5,729)",0.5697,69.088,202.5884,59.7709,-1.7542
+towns (12),Built-up cells,tracts (105),0.8487,1325.7838,1843.5769,28.0079,-0.4626
+towns (12),Built-up cells,block groups (350),0.8145,487.6512,723.036,31.4985,-1.0934
+towns (12),Built-up cells,"blocks (5,729)",0.7101,46.5453,105.5684,43.6632,0.2521
+towns (12),House footprints,tracts (105),0.8857,1001.13,1547.6423,12.6544,-0.0307
+towns (12),House footprints,block groups (350),0.852,389.036,623.4462,18.9244,-0.5565
+towns (12),House footprints,"blocks (5,729)",0.7795,35.4065,93.0797,31.6771,0.4186
+towns (12),Random forest,tracts (105),0.8329,1463.7116,1971.7566,28.794,-0.673
+towns (12),Random forest,block groups (350),0.7848,565.5333,877.0568,34.1356,-2.0803
+towns (12),Random forest,"blocks (5,729)",0.6755,52.1088,137.5807,45.7841,-0.2702

@@ -37,25 +37,31 @@ def binary_dasymetric(units, totals, settled_mask):
 
 
 def rf_dasymetric(units, totals, covariates: dict, cell_area_km2=1.0, n_estimators=300,
-                  random_state=0, return_model=False):
+                  random_state=0, return_model=False, min_samples_leaf=2):
     """Random-forest dasymetric mapping (Stevens et al., 2015, the WorldPop method).
 
     1. Aggregate covariates (mean) to census units.
     2. Fit RF: log(unit density) ~ unit-mean covariates.
-    3. Predict log-density for every cell from cell covariates → weights.
+    3. Predict log-density for every cell from cell covariates; weight = density x cell area.
     4. Redistribute census totals with those weights (exact mass preservation).
+
+    ``cell_area_km2`` is a scalar or an array shaped like ``units``. Pass the land area of
+    each cell when cells along coasts or lakes are only partly land: unit densities are then
+    people per km² of land, and a half-water cell gets half the weight of a full cell with
+    the same predicted density.
     """
     names = list(covariates)
-    flat_u = units.ravel()
+    flat_u = np.asarray(units).ravel()
+    area_c = np.broadcast_to(np.asarray(cell_area_km2, float), np.shape(units)).ravel()
     C = np.column_stack([np.asarray(covariates[k], float).ravel() for k in names])
-    df = pd.DataFrame(C, columns=names); df["unit"] = flat_u
+    df = pd.DataFrame(C, columns=names); df["unit"] = flat_u; df["_area"] = area_c
     agg = df.groupby("unit")[names].mean()
-    area = df.groupby("unit").size() * cell_area_km2
+    area = df.groupby("unit")["_area"].sum().reindex(agg.index)
     tot = pd.Series(totals).reindex(agg.index)
-    y = np.log((tot / area).clip(lower=1e-3))
-    rf = RandomForestRegressor(n_estimators=n_estimators, min_samples_leaf=2, oob_score=True,
+    y = np.log((tot / area.clip(lower=1e-9)).clip(lower=1e-3))
+    rf = RandomForestRegressor(n_estimators=n_estimators, min_samples_leaf=min_samples_leaf, oob_score=True,
                                n_jobs=-1, random_state=random_state).fit(agg.to_numpy(), y.to_numpy())
-    w = np.exp(rf.predict(C)).reshape(units.shape)
+    w = (np.exp(rf.predict(C)) * area_c).reshape(np.shape(units))
     pop = _redistribute(w, units, totals)
     return (pop, rf, dict(zip(names, rf.feature_importances_))) if return_model else pop
 

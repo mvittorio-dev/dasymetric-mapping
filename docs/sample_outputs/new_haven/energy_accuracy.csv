@@ -1,0 +1,4 @@
+method,cells_correct_%,block_groups_correct_%,block_group_median_abs_error_%
+Areal weighting,44.7,68.0,45.8
+Population-proportional,51.8,76.4,40.7
+Intensity model (people + large buildings),75.3,93.6,11.6

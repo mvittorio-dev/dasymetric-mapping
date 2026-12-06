@@ -119,3 +119,56 @@ def polygons_from_labels(labels, transform, crs, names: dict | None = None, min_
                          "area_m2": g.area, "geometry": g})
     return gpd.GeoDataFrame(rows, geometry="geometry", crs=crs) if rows else \
         gpd.GeoDataFrame({"class_id": [], "class": [], "area_m2": []}, geometry=[], crs=crs)
+
+
+# ---- map furniture ---------------------------------------------------------------------------
+SEA, LAND, WATER_EDGE = "#dbe8f1", "#f2f1ee", "#a9c3d6"
+
+
+def _km(gdf, km):
+    return gdf.affine_transform([1e-3, 0, 0, 1e-3, 0, 0]) if km else gdf.geometry
+
+
+def draw_basemap(ax, gpkg, km=True, roads=True, land_layer="basemap_land", water_layer="basemap_water",
+                 road_layer="major_roads", zorder=0):
+    """Draw a plain basemap from a GeoPackage: sea colour behind, land, inland water and
+    major roads. Coordinates are divided by 1000 when ``km`` is true (metric CRS)."""
+    import geopandas as gpd
+    ax.set_facecolor(SEA)
+    _km(gpd.read_file(gpkg, layer=land_layer), km).plot(ax=ax, color=LAND, edgecolor=WATER_EDGE, lw=0.4,
+                                                       zorder=zorder)
+    _km(gpd.read_file(gpkg, layer=water_layer), km).plot(ax=ax, color=SEA, edgecolor=WATER_EDGE, lw=0.3,
+                                                        zorder=zorder + 0.1)
+    if roads:
+        _km(gpd.read_file(gpkg, layer=road_layer), km).plot(ax=ax, color="#9a9a9a", lw=0.5, zorder=zorder + 0.2)
+
+
+def draw_overlay(ax, gdf, km=True, color="#444444", lw=0.5, label_col=None, fontsize=7, zorder=5, **kw):
+    """Draw polygon outlines (towns, tracts) and optional labels at a point inside each."""
+    import matplotlib.patheffects as pe
+    g = gdf.set_geometry(_km(gdf, km))
+    g.boundary.plot(ax=ax, color=color, lw=lw, zorder=zorder, **kw)
+    if label_col:
+        for name, p in zip(g[label_col], g.geometry.representative_point()):
+            ax.text(p.x, p.y, name, fontsize=fontsize, ha="center", va="center", color="#222222", zorder=zorder + 1, clip_on=True,
+                    path_effects=[pe.withStroke(linewidth=2, foreground="white")])
+
+
+def add_scalebar(ax, length_km=5, loc=(0.04, 0.05), height_frac=0.008):
+    """Two-tone scale bar for an axis drawn in km."""
+    from matplotlib.patches import Rectangle
+    x0, x1 = ax.get_xlim(); y0, y1 = ax.get_ylim()
+    x = x0 + loc[0] * (x1 - x0); y = y0 + loc[1] * (y1 - y0); h = height_frac * (y1 - y0)
+    half = length_km / 2
+    ax.add_patch(Rectangle((x, y), half, h, fc="#222222", ec="#222222", lw=0.6, zorder=20))
+    ax.add_patch(Rectangle((x + half, y), half, h, fc="white", ec="#222222", lw=0.6, zorder=20))
+    for xx, t in [(x, "0"), (x + length_km, f"{length_km:g} km")]:
+        ax.text(xx, y + 1.8 * h, t, ha="center", va="bottom", fontsize=7, zorder=20)
+
+
+def add_north_arrow(ax, xy=(0.96, 0.88), size=0.07):
+    """North arrow for a north-up grid. In UTM, grid north and true north differ by the
+    meridian convergence (about 1.4° in New Haven, zone 18N), too little to see on a map."""
+    ax.annotate("N", xy=(xy[0], xy[1] + size), xytext=(xy[0], xy[1]), xycoords="axes fraction",
+                ha="center", va="top", fontsize=9, fontweight="bold", zorder=20,
+                arrowprops=dict(arrowstyle="-|>", color="#222222", lw=1.2))

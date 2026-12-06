@@ -119,7 +119,7 @@ The writers are in `dasymap.geoout` (`write_geotiff`, `write_vector`, `polygons_
   Classic land-cover-weighted dasymetric mapping; the simple baseline the ML method is compared against.
 - Lawson, C. L., & Hanson, R. J. (1974). *Solving Least Squares Problems*. Prentice-Hall. (NNLS algorithm, Ch. 23.)
   The non-negative least squares algorithm used to fit per-class consumption intensities for energy and resource mapping.
-- European Commission, FAO, ILO, OECD, UN-Habitat, & World Bank (2021). *Applying the Degree of Urbanisation: A Methodological Manual to Define Cities, Towns and Rural Areas for International Comparisons* (2021 ed.). Publications Office of the European Union.
+- European Commission, FAO, ILO, OECD, UN-Habitat, & World Bank (2021). *Applying the Degree of Urbanisation: A Methodological Manual to Define Cities, Towns and Rural Areas for International Comparisons* (2021 ed.). Publications Office of the European Union. https://doi.org/10.2785/706535
   The official Degree of Urbanisation rules (density and population thresholds, contiguity) implemented in `dynamics.py`.
 
 ## Citation and license

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "dasymetric-mapping"
 version = "0.1.0"
-description = "Random-forest dasymetric mapping for population, energy, water and other resource consumption: census or utility totals to grid cells, plus population-dynamics indicators"
+description = "Map census population, or energy and water use, from areal totals to grid cells with random-forest and intensity models; Degree of Urbanisation tools included"
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "Michele Vittorio"}]

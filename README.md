@@ -202,6 +202,10 @@ The writers are in `dasymap.geoout` (`write_geotiff`, `write_vector`, `polygons_
 
 The code is MIT-licensed. The Connecticut sample combines public-domain US Census Bureau TIGER/Line 2020 data, Microsoft US Building Footprints (ODbL 1.0, so the derived building bands are ODbL too) and FEMA National Flood Hazard Layer data (public domain, retrieved through Esri's USA Flood Hazard Areas service under Esri's terms). Details, vintages and caveats are in [`data/new_haven_ct/README.md`](data/new_haven_ct/README.md).
 
+## Learning with this repo
+
+If you are studying population geography or spatial data science, this repo doubles as a course module: dasymetric methods and how to validate them, why simple weights can beat a random forest, and what the results mean for flood exposure and services. The questions and exercises are in [LEARNING.md](LEARNING.md), with answer sketches you can open after trying them. Corrections and better answers are welcome.
+
 ## References
 
 - Stevens, F. R., Gaughan, A. E., Linard, C., & Tatem, A. J. (2015). Disaggregating census data for population mapping using random forests with remotely-sensed and ancillary data. *PLoS ONE*, 10(2), e0107042. https://doi.org/10.1371/journal.pone.0107042
